@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | ScholarTrack - ScholarSathi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">ScholarSathi India</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Track</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>About ScholarTrack / ScholarSathi</h1>
+      <p>An open, transparent full-stack scholarship discovery and eligibility guidance platform built for Indian students across all 28 States and 8 Union Territories.</p>
+    </div>
+  </section>
+
+  <main class="main-content" style="padding: var(--space-12) 0;">
+    <div class="container" style="max-width: 960px;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); margin-bottom: var(--space-10);">
+        <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6);">
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:8px;">Our Mission</h2>
+          <p style="font-size:var(--text-sm); color:var(--color-gray-600); line-height:1.7;">Help school, UG, PG, MCA, engineering, and professional students in Uttar Pradesh and across India discover genuine government and private scholarships without visiting dozens of scattered portals.</p>
+        </div>
+        <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6);">
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:8px;">Honest Data Policy</h2>
+          <p style="font-size:var(--text-sm); color:var(--color-gray-600); line-height:1.7;">Every scholarship links to an official source. Where a government portal lacks a public API or live deadline feed, we clearly label records as <strong>Manually Maintained</strong> and deadlines as <strong>Not Verified</strong> instead of inventing dates.</p>
+        </div>
+        <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6);">
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:8px;">Privacy & Security</h2>
+          <p style="font-size:var(--text-sm); color:var(--color-gray-600); line-height:1.7;">Passwords are hashed using bcrypt. Sessions use secure HttpOnly cookies. We never collect external government portal passwords, OTPs, or banking PINs.</p>
+        </div>
+      </div>
+
+      <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-2xl); padding:var(--space-8); margin-bottom:var(--space-8);">
+        <h2 style="font-size:var(--text-2xl); font-weight:800; margin-bottom:12px;">Technology Stack (MCA Project Architecture)</h2>
+        <ul style="list-style:disc; padding-left:22px; color:var(--color-gray-700); line-height:1.9; font-size:var(--text-sm);">
+          <li><strong>Frontend:</strong> HTML5, CSS3 (Responsive Design), Vanilla JavaScript (ES6+)</li>
+          <li><strong>Backend:</strong> Node.js, Express.js REST APIs with Helmet, CORS, Rate Limiting</li>
+          <li><strong>Database:</strong> MongoDB Atlas / Local MongoDB with Mongoose ODM (9 normalized collections)</li>
+          <li><strong>Authentication:</strong> bcrypt salted password hashing + HttpOnly JWT cookie sessions + RBAC</li>
+          <li><strong>Eligibility Engine:</strong> Deterministic backend rule evaluation (Eligible / Not Eligible / Needs Verification)</li>
+        </ul>
+      </div>
+
+      <div class="alert-banner warning">
+        <div><strong>Important Disclaimer:</strong> ScholarTrack / ScholarSathi is an independent educational discovery platform. We are NOT affiliated with NSP, myScheme, UP Scholarship Portal, or any government ministry. Always verify final eligibility and deadlines directly on the official portal before submitting applications.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 ScholarTrack / ScholarSathi. Built for Indian Students.</div>
+        <div class="flex gap-3"><a href="states.html" style="color:var(--color-gray-300);">States Directory</a> &bull; <a href="contact.html" style="color:var(--color-gray-300);">Contact</a> &bull; <a href="admin.html" style="color:var(--color-primary-300);">Admin</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

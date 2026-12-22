@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications & Tracker | ScholarTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:#f8fafc;">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">ScholarSathi India</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Track</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <main class="main-content" style="padding: var(--space-8) 0 var(--space-16);">
+    <div class="container">
+      <div class="flex items-center justify-between flex-wrap gap-3" style="margin-bottom:var(--space-4);">
+        <div>
+          <h1 style="font-size:var(--text-3xl); font-weight:800;">My Applications & Progress Tracker</h1>
+          <p style="color:var(--color-gray-600);">Track all 10 stages from selection to scholarship disbursement.</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Dashboard</a>
+          <a href="saved-scholarships.html" class="btn btn-outline btn-sm">Saved List</a>
+        </div>
+      </div>
+
+      <div class="alert-banner info">
+        <div><strong>Transparency & Security Notice:</strong> Stage updates you make here are labeled <strong>User Updated</strong>. ScholarTrack cannot automatically access every government portal and NEVER asks for external portal passwords, OTPs, or banking PINs.</div>
+      </div>
+
+      <div id="applicationsListContainer"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><div>&copy; 2026 ScholarTrack / ScholarSathi.</div><div>User-Updated Personal Application Tracker.</div></div></div></footer>
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/applications.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | ScholarTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background-color:#f8fafc;">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">ScholarSathi India</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Track</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <div class="dashboard-user-card">
+        <div id="dashAvatar" class="dashboard-avatar">S</div>
+        <div>
+          <div id="dashStudentName" class="dashboard-user-name">Loading...</div>
+          <div id="dashStudentCourse" class="dashboard-user-sub">Fetching profile...</div>
+        </div>
+      </div>
+
+      <div style="padding:16px; border-bottom:1px solid var(--color-gray-200); font-size:var(--text-xs); color:var(--color-gray-600); line-height:1.7;">
+        <div>State: <strong id="dashStudentState">—</strong></div>
+        <div>Category: <strong id="dashStudentCat">—</strong></div>
+        <div>Income: <strong id="dashStudentIncome">—</strong></div>
+        <a href="profile.html" class="btn btn-secondary btn-sm btn-block" style="margin-top:10px;">Edit Profile</a>
+      </div>
+
+      <nav class="dashboard-nav-list" aria-label="Dashboard views">
+        <div class="dashboard-nav-item active" data-tab="matched">Matching Schemes <span id="statMatchedCount" class="badge badge-success">0</span></div>
+        <div class="dashboard-nav-item" data-tab="saved">Saved Scholarships <span id="statSavedCount" class="badge badge-primary">0</span></div>
+        <div class="dashboard-nav-item" data-tab="applications">My Applications <span id="statActiveApps" class="badge badge-warning">0</span></div>
+        <div class="dashboard-nav-item" data-tab="notifications">Notifications <span id="dashUnreadNotifCount" class="badge badge-danger">0</span></div>
+        <a href="saved-scholarships.html" class="dashboard-nav-item">Open Saved Page &rarr;</a>
+        <a href="applications.html" class="dashboard-nav-item">Open Tracker Page &rarr;</a>
+        <a href="documents.html" class="dashboard-nav-item">Document Checklist &rarr;</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-mobile-tabs">
+        <button class="mobile-tab-btn active" data-tab="matched">Matches</button>
+        <button class="mobile-tab-btn" data-tab="saved">Saved</button>
+        <button class="mobile-tab-btn" data-tab="applications">Applications</button>
+        <button class="mobile-tab-btn" data-tab="notifications">Alerts</button>
+      </div>
+
+      <div class="dashboard-header">
+        <div>
+          <h1 class="dashboard-title">Student Dashboard</h1>
+          <p class="dashboard-subtitle">Personalized scholarship data loaded live from your MongoDB account.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="eligibility.html" class="btn btn-secondary btn-sm">Run Eligibility Check</a>
+          <a href="scholarships.html" class="btn btn-primary btn-sm">Search Scholarships</a>
+        </div>
+      </div>
+
+      <div id="dashDeadlineAlertsContainer" style="margin-bottom:var(--space-6);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon green">✓</div><div class="stat-content"><div id="statMatchedCardVal" class="stat-value">0</div><div class="stat-label">Eligible Matches</div></div></div>
+        <div class="stat-card"><div class="stat-icon blue">★</div><div class="stat-content"><div id="statSavedCardVal" class="stat-value">0</div><div class="stat-label">Saved Scholarships</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber">⏱</div><div class="stat-content"><div id="statActiveAppsCard" class="stat-value">0</div><div class="stat-label">Active Applications</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple">📄</div><div class="stat-content"><div id="statDocsReady" class="stat-value">0/0</div><div class="stat-label">Documents Prepared</div></div></div>
+      </div>
+
+      <div id="tabPane-matched" class="dashboard-tab-pane">
+        <div class="flex items-center justify-between" style="margin-bottom:var(--space-4);">
+          <h2 style="font-size:var(--text-xl); font-weight:700;">Top Matching Scholarships (<span id="statTotalMatchVal">0</span> total)</h2>
+          <a href="eligibility.html" class="btn btn-outline btn-sm">View Full Analysis</a>
+        </div>
+        <div id="dashMatchedList"></div>
+      </div>
+
+      <div id="tabPane-saved" class="dashboard-tab-pane" style="display:none;">
+        <div class="flex items-center justify-between" style="margin-bottom:var(--space-4);">
+          <h2 style="font-size:var(--text-xl); font-weight:700;">Saved Scholarships</h2>
+          <a href="saved-scholarships.html" class="btn btn-outline btn-sm">Manage All</a>
+        </div>
+        <div id="dashSavedList"></div>
+      </div>
+
+      <div id="tabPane-applications" class="dashboard-tab-pane" style="display:none;">
+        <div class="flex items-center justify-between" style="margin-bottom:var(--space-4);">
+          <h2 style="font-size:var(--text-xl); font-weight:700;">My Tracked Applications (User Updated)</h2>
+          <a href="applications.html" class="btn btn-outline btn-sm">Open 10-Stage Tracker</a>
+        </div>
+        <div id="dashApplicationList"></div>
+      </div>
+
+      <div id="tabPane-notifications" class="dashboard-tab-pane" style="display:none;">
+        <div class="flex items-center justify-between" style="margin-bottom:var(--space-4);">
+          <h2 style="font-size:var(--text-xl); font-weight:700;">In-App Notifications &amp; Reminders</h2>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="markAllNotifsRead()">Mark All Read</button>
+        </div>
+        <div id="dashNotificationsList"></div>
+      </div>
+
+      <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-6); margin-top:var(--space-8);">
+        <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:10px;">Recent Activity</h2>
+        <div id="dashActivityList"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

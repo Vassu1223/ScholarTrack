@@ -1,0 +1,38 @@
+{
+  "name": "scholartrack-backend",
+  "version": "1.0.0",
+  "description": "ScholarTrack / ScholarSathi - Full-Stack Indian Scholarship Finder & Eligibility Checker REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/seed.js",
+    "test:unit": "node tests/unit.test.js",
+    "test:integration": "node tests/integration.test.js",
+    "test": "node tests/unit.test.js && node tests/integration.test.js"
+  },
+  "keywords": [
+    "scholarship",
+    "india",
+    "express",
+    "mongodb",
+    "mongoose",
+    "eligibility-checker"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4"
+  }
+}

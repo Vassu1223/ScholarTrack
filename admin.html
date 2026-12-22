@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ScholarTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background-color:#f8fafc;">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon" style="background:#0f172a;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">Admin Console</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Admin</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <main class="main-content" style="padding:var(--space-8) 0 var(--space-16);">
+    <div class="container">
+      <div class="flex items-center justify-between flex-wrap gap-3" style="margin-bottom:var(--space-6);">
+        <div>
+          <h1 style="font-size:var(--text-3xl); font-weight:800;">Administrator Dashboard</h1>
+          <p style="color:var(--color-gray-600);">Protected RBAC console for MongoDB scholarship records, official data sources, users, and messages.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="runManualSourceReview()">↻ Run Source Review Check</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon blue">DB</div><div class="stat-content"><div id="adminStatTotal" class="stat-value">0</div><div class="stat-label">Total Scholarships</div></div></div>
+        <div class="stat-card"><div class="stat-icon green">CG</div><div class="stat-content"><div id="adminStatCentral" class="stat-value">0</div><div class="stat-label">Central / NSP</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber">ST</div><div class="stat-content"><div id="adminStatState" class="stat-value">0</div><div class="stat-label">State &amp; UT Schemes</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple">PR</div><div class="stat-content"><div id="adminStatPrivate" class="stat-value">0</div><div class="stat-label">Private / NGO / Univ</div></div></div>
+        <div class="stat-card"><div class="stat-icon blue">U</div><div class="stat-content"><div id="adminStatUsers" class="stat-value">0</div><div class="stat-label">Registered Users</div></div></div>
+        <div class="stat-card"><div class="stat-icon amber">!</div><div class="stat-content"><div id="adminStatPending" class="stat-value">0</div><div class="stat-label">Pending Verification</div></div></div>
+        <div class="stat-card"><div class="stat-icon green">✉</div><div class="stat-content"><div id="adminStatMessages" class="stat-value">0</div><div class="stat-label">New Messages</div></div></div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" style="margin-bottom:var(--space-5);">
+        <button type="button" class="btn btn-primary btn-sm admin-tab-btn" data-tab="scholarships">Scholarships CRUD</button>
+        <button type="button" class="btn btn-secondary btn-sm admin-tab-btn" data-tab="sources">Official Data Sources</button>
+        <button type="button" class="btn btn-secondary btn-sm admin-tab-btn" data-tab="users">Registered Users</button>
+        <button type="button" class="btn btn-secondary btn-sm admin-tab-btn" data-tab="messages">Contact Messages</button>
+      </div>
+
+      <!-- TAB 1: SCHOLARSHIPS -->
+      <div id="adminPane-scholarships" class="admin-tab-pane table-card">
+        <div class="table-header-bar">
+          <div>
+            <h2 style="font-size:var(--text-xl); font-weight:800;">Scholarship Records</h2>
+            <p id="adminTableCount" style="font-size:var(--text-xs); color:var(--color-gray-500);">Loading...</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="text" id="adminTableSearch" class="form-input" placeholder="Search scheme, state..." style="width:200px; font-size:13px; padding:6px 10px;">
+            <select id="adminTableTypeFilter" class="form-select" style="width:auto; font-size:13px; padding:6px 10px;">
+              <option value="All">All Types</option>
+              <option value="Central Government">Central Government</option>
+              <option value="NSP Scheme">NSP Scheme</option>
+              <option value="State Government">State Government</option>
+              <option value="UT Government">UT Government</option>
+              <option value="Private / CSR">Private / CSR</option>
+              <option value="NGO / Foundation / Trust">NGO / Foundation / Trust</option>
+              <option value="Bank Education Scholarship">Bank Education Scholarship</option>
+              <option value="University / College">University / College</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddScholarshipModal()">+ Add Scholarship</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>Scheme Name &amp; Provider</th><th>Type &amp; State</th><th>Verification</th><th>Amount</th><th>Deadline</th><th>Actions</th></tr></thead>
+            <tbody id="adminScholarshipTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: SOURCES -->
+      <div id="adminPane-sources" class="admin-tab-pane table-card" style="display:none;">
+        <div class="table-header-bar"><h2 style="font-size:var(--text-xl); font-weight:800;">State-Wise &amp; Central Official Sources</h2></div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>Region</th><th>Portal</th><th>Integration Status</th><th>API Endpoint</th><th>Last Verified</th><th>Action</th></tr></thead>
+            <tbody id="adminSourcesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: USERS -->
+      <div id="adminPane-users" class="admin-tab-pane table-card" style="display:none;">
+        <div class="table-header-bar"><h2 style="font-size:var(--text-xl); font-weight:800;">Registered Users</h2></div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>Name &amp; Email</th><th>Mobile</th><th>State</th><th>Course</th><th>Role</th><th>Joined</th></tr></thead>
+            <tbody id="adminUsersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: MESSAGES -->
+      <div id="adminPane-messages" class="admin-tab-pane table-card" style="display:none;">
+        <div class="table-header-bar"><h2 style="font-size:var(--text-xl); font-weight:800;">Contact Messages</h2></div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>From</th><th>Subject &amp; Message</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody id="adminMessagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADD / EDIT SCHOLARSHIP MODAL -->
+  <div id="scholarshipFormModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width:720px;" role="dialog">
+      <div class="modal-header">
+        <h3 id="scholarshipFormModalTitle" class="modal-title">Add New Scholarship Scheme</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="scholarshipForm">
+        <input type="hidden" id="formSchId">
+        <div class="modal-body">
+          <div class="form-group"><label class="form-label">Scholarship Name *</label><input id="formSchName" class="form-input" required></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group"><label class="form-label">Provider *</label><input id="formSchProvider" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">Provider Type *</label>
+              <select id="formSchType" class="form-select">
+                <option>Central Government</option><option>NSP Scheme</option><option>State Government</option><option>UT Government</option>
+                <option>Private / CSR</option><option>NGO / Foundation / Trust</option><option>Bank Education Scholarship</option><option>University / College</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">State Applicability *</label><input id="formSchState" class="form-input" value="All India (National)" required></div>
+            <div class="form-group"><label class="form-label">Verification Status</label>
+              <select id="formSchVerifStatus" class="form-select">
+                <option>Manually Maintained</option><option>Recently Verified</option><option>Verification Pending</option><option>Not Verified</option><option>Expired</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Education Levels (comma-separated)</label><input id="formSchEdu" class="form-input" placeholder="Undergraduate, Postgraduate"></div>
+            <div class="form-group"><label class="form-label">Courses (comma-separated)</label><input id="formSchCourses" class="form-input" placeholder="MCA, B.Tech, All Courses"></div>
+            <div class="form-group"><label class="form-label">Categories (comma-separated)</label><input id="formSchCategory" class="form-input" value="All Categories"></div>
+            <div class="form-group"><label class="form-label">Gender</label><select id="formSchGender" class="form-select"><option>All</option><option>Female</option><option>Male</option></select></div>
+            <div class="form-group"><label class="form-label">Amount Display</label><input id="formSchAmount" class="form-input" placeholder="Not Verified or ₹50,000 / year"></div>
+            <div class="form-group"><label class="form-label">Last Date (leave blank if unverified)</label><input id="formSchLastDate" type="date" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Max Income (INR)</label><input id="formSchIncome" type="number" class="form-input" placeholder="250000"></div>
+            <div class="form-group"><label class="form-label">Income Text Label</label><input id="formSchIncomeText" class="form-input" placeholder="Up to ₹2,50,000 / year"></div>
+            <div class="form-group"><label class="form-label">Minimum Marks (%)</label><input id="formSchMarks" type="number" min="0" max="100" class="form-input" placeholder="50"></div>
+            <div class="form-group"><label class="form-label">Official Portal URL *</label><input id="formSchUrl" type="url" class="form-input" placeholder="https://scholarships.gov.in/" required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description *</label><textarea id="formSchDesc" class="form-textarea" rows="2" required></textarea></div>
+          <div class="form-group"><label class="form-label">Eligibility Conditions (one per line)</label><textarea id="formSchConds" class="form-textarea" rows="2"></textarea></div>
+          <div class="form-group"><label class="form-label">Required Documents (one per line)</label><textarea id="formSchDocs" class="form-textarea" rows="2"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save to MongoDB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT SOURCE MODAL -->
+  <div id="sourceEditModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width:520px;" role="dialog">
+      <div class="modal-header"><h3 class="modal-title">Update Source: <span id="srcTitle"></span></h3><button class="modal-close-btn" data-close-modal>&times;</button></div>
+      <form id="sourceEditForm">
+        <input type="hidden" id="srcId">
+        <div class="modal-body">
+          <div class="form-group"><label class="form-label">Official Portal URL</label><input id="srcUrl" type="url" class="form-input" required></div>
+          <div class="form-group"><label class="form-label">Official Public API Endpoint (blank if none)</label><input id="srcApi" type="url" class="form-input" placeholder="Leave blank if no public API exists"></div>
+          <div class="form-group"><label class="form-label">Integration Status</label>
+            <select id="srcStatus" class="form-select"><option>Manually Updated</option><option>API Connected</option><option>Verification Pending</option><option>Source Unavailable</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Notes</label><textarea id="srcNotes" class="form-textarea" rows="2"></textarea></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary btn-sm">Save Source</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteConfirmModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width:440px;" role="dialog">
+      <div class="modal-header"><h3 class="modal-title">Confirm Deletion</h3><button class="modal-close-btn" data-close-modal>&times;</button></div>
+      <div class="modal-body">
+        <p style="font-size:var(--text-sm);">Delete this scholarship record from MongoDB?</p>
+        <div id="deleteTargetName" style="font-weight:700; color:var(--color-accent-red); background:#fee2e2; padding:8px 12px; border-radius:8px; margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-close-modal>Cancel</button><button id="confirmDeleteBtn" class="btn btn-danger btn-sm">Delete</button></div>
+    </div>
+  </div>
+
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

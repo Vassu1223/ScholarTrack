@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile | ScholarTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body style="background:#f8fafc;">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">ScholarSathi India</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Track</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <main class="main-content" style="padding: var(--space-8) 0 var(--space-16);">
+    <div class="container" style="max-width: 820px;">
+      <div class="flex items-center justify-between flex-wrap gap-3" style="margin-bottom:var(--space-6);">
+        <div>
+          <h1 style="font-size:var(--text-3xl); font-weight:800;">My Profile</h1>
+          <p style="color:var(--color-gray-600);">Keep your academic & income details accurate for personalized scholarship matching.</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+      </div>
+
+      <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-2xl); padding:var(--space-8); box-shadow:var(--shadow-sm);">
+        <form id="userProfileForm">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+            <div class="form-group"><label class="form-label" for="profName">Full Name *</label><input id="profName" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="profEmail">Email (Read-Only)</label><input id="profEmail" class="form-input" readonly style="background:var(--color-gray-100);"></div>
+            <div class="form-group"><label class="form-label" for="profMobile">Mobile Number *</label><input id="profMobile" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="profGender">Gender</label><select id="profGender" class="form-select"><option value="">Prefer not to say</option><option value="Male">Male</option><option value="Female">Female</option><option value="Transgender">Transgender</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label class="form-label" for="profState">Domicile State / UT *</label><select id="profState" class="form-select" required></select></div>
+            <div class="form-group"><label class="form-label" for="profDistrict">District</label><input id="profDistrict" class="form-input" placeholder="e.g. Lucknow"></div>
+            <div class="form-group"><label class="form-label" for="profEduLevel">Education Level</label><select id="profEduLevel" class="form-select"><option value="">Select Level</option><option value="Secondary (Class 9-10)">Secondary (Class 9-10)</option><option value="Higher Secondary (Class 11-12)">Higher Secondary (Class 11-12)</option><option value="Diploma / Polytechnic">Diploma / Polytechnic</option><option value="Undergraduate">Undergraduate</option><option value="Postgraduate">Postgraduate</option><option value="Ph.D. / Research">Ph.D. / Research</option></select></div>
+            <div class="form-group"><label class="form-label" for="profCourse">Course / Stream *</label><input id="profCourse" class="form-input" placeholder="e.g. MCA, B.Tech CSE, B.Sc" required></div>
+            <div class="form-group"><label class="form-label" for="profCollege">College / University</label><input id="profCollege" class="form-input" placeholder="e.g. AKTU Affiliated College"></div>
+            <div class="form-group"><label class="form-label" for="profCollegeType">College Type</label><select id="profCollegeType" class="form-select"><option value="">Select Type</option><option value="Government">Government</option><option value="Government-Aided">Government-Aided</option><option value="Central University">Central University</option><option value="State University">State University</option><option value="Private Recognized">Private Recognized</option><option value="Autonomous">Autonomous</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label class="form-label" for="profCategory">Social Category</label><select id="profCategory" class="form-select"><option value="">Select Category</option><option value="General / Open">General / Open</option><option value="OBC (Other Backward Classes)">OBC (Other Backward Classes)</option><option value="SC (Scheduled Caste)">SC (Scheduled Caste)</option><option value="ST (Scheduled Tribe)">ST (Scheduled Tribe)</option><option value="EWS (Economically Weaker Section)">EWS (Economically Weaker Section)</option><option value="Minority">Minority</option><option value="Specially-Abled (PwD)">Specially-Abled (PwD)</option></select></div>
+            <div class="form-group"><label class="form-label" for="profIncome">Annual Family Income (INR)</label><input id="profIncome" type="number" min="0" class="form-input" placeholder="e.g. 200000"></div>
+            <div class="form-group"><label class="form-label" for="profMarks">Previous Exam Marks (%)</label><input id="profMarks" type="number" min="0" max="100" step="0.1" class="form-input" placeholder="e.g. 78.5"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-4" style="margin: 12px 0 20px;">
+            <label class="filter-option"><input type="checkbox" id="profDomicile"><span>I hold a valid Domicile certificate</span></label>
+            <label class="filter-option"><input type="checkbox" id="profDisability"><span>Specially-Abled / PwD (40%+)</span></label>
+            <label class="filter-option"><input type="checkbox" id="profMinority"><span>Notified Minority Community</span></label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Save Profile Changes</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><div>&copy; 2026 ScholarTrack / ScholarSathi.</div><div>Securely stored in MongoDB.</div></div></div></footer>
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

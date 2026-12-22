@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-India State Portals & Data Sources | ScholarTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body style="background:#f8fafc;">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand-logo"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="brand-text"><span class="brand-name">Scholar<span>Track</span></span><span class="brand-tagline">ScholarSathi India</span></div></a>
+        <ul class="nav-menu"></ul>
+        <div class="nav-actions"><div id="headerAuthContainer" class="flex items-center gap-2"></div><button id="mobileMenuToggle" class="btn-mobile-toggle" aria-label="Open Navigation Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+      </nav>
+    </div>
+  </header>
+  <div id="mobileOverlay" class="mobile-nav-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-nav-drawer"><div class="mobile-drawer-header"><span class="brand-name">Scholar<span>Track</span></span><button id="mobileDrawerClose" class="btn-icon-only">&times;</button></div><div class="mobile-nav-links"></div><div id="mobileAuthContainer" style="margin-top:auto;"></div></aside>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>All-India State-Wise Portals & Official Sources</h1>
+      <p>Directory covering Central portals, all 28 Indian States, all 8 Union Territories, and Private CSR foundations — with transparent API integration status.</p>
+    </div>
+  </section>
+
+  <main class="main-content" style="padding: var(--space-8) 0 var(--space-16);">
+    <div class="container">
+      <div class="alert-banner info">
+        <div><strong>API Transparency Notice:</strong> Most Indian state and national scholarship portals do not offer an open public REST API for third-party web apps. We never invent API endpoints or bypass website protections. Sources without public APIs are honestly labeled <strong>Manually Updated</strong>.</div>
+      </div>
+
+      <div style="background:white; border:1px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-4); margin-bottom:var(--space-6); display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="sourceSearchInput" class="form-input" placeholder="Search state, UT, or portal name (e.g. Uttar Pradesh, MahaDBT, NSP)..." style="flex:2; min-width:220px;">
+        <select id="sourceTypeFilter" class="form-select" style="flex:1; min-width:180px; max-width:260px;">
+          <option value="All">All Region Types</option>
+          <option value="Central">Central Government</option>
+          <option value="State">States (28)</option>
+          <option value="Union Territory">Union Territories (8)</option>
+          <option value="Private / Foundation">Private & CSR Foundations</option>
+        </select>
+        <span id="sourcesCount" style="font-size:var(--text-xs); font-weight:700; color:var(--color-gray-600);"></span>
+      </div>
+
+      <div id="sourcesDirectoryGrid" class="states-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><div>&copy; 2026 ScholarTrack / ScholarSathi.</div><div>Official source transparency for Indian students.</div></div>
+    </div>
+  </footer>
+  <script src="js/ui-constants.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/states.js"></script>
+</body>
+</html>
