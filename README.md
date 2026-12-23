@@ -210,13 +210,3 @@ Latest verified test results:
 - **Frontend Smoke Check:** **15/15 HTML pages returned HTTP 200**, `/backend/.env.example` blocked with **HTTP 403**, and all frontend JS files passed `node --check`.
 
 ---
-
-## MCA Project Viva Demonstration Flow
-
-1. **Architecture & Security:** Show `backend/config/db.js`, `models/User.js` (bcrypt hook), and `middleware/authMiddleware.js` (HttpOnly cookie JWT). Mention why we never store tokens in `localStorage`.
-2. **All-India Coverage & Transparency:** Open `http://localhost:5000/states.html` and explain why manual portal status is honestly shown instead of fake APIs.
-3. **Smart Search:** Open `scholarships.html`, filter by `State: Uttar Pradesh` and `Course: MCA`, showing real MongoDB results.
-4. **Auth Flow:** Register a brand-new student on `register.html`, try registering the same email again (409 error), log out, then log in.
-5. **Deterministic Eligibility Engine:** Open `eligibility.html`, run a check with missing fields (show **`Needs Verification`**), then complete fields (show **`Eligible`** / **`Not Eligible`** with matched/unmatched/missing breakdown).
-6. **Documents & 10-Stage Tracker:** Mark a document as `Uploaded` (note it explicitly says *Not Verified*), save a scholarship, add it to `applications.html`, and advance a stage (labeled **`User Updated`**).
-7. **Admin RBAC:** Show that a student gets `403 Forbidden` on admin routes, then log in as Admin and add/edit a scholarship live in MongoDB on `admin.html`.
